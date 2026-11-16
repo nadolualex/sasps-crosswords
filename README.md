@@ -4,7 +4,6 @@ Nadolu Alex and Dalya Tobescu. SASPS, milestone 1.
 
 Same crossword, two versions. The grid, the rules, and the hint algorithms are shared. The only difference is how the game picks a hint: `if/elif`, or the Strategy pattern.
 
-This is M1: a working prototype, tests, and a first timing run. The rest of the experiments, and the paper, are for M2 and M3.
 
 ## Run
 
@@ -71,6 +70,4 @@ python3 -m venv .venv
 | `docs/` | methodology, architecture, plan, contributions |
 | `presentation/` | PPTX, slide PDF, manifest |
 
-Code: https://github.com/nadolualex/sasps-crosswords. The M1 snapshot is the `M1` tag. M2 and M3 tags come when we get there. The course handout is not in the repo.
-
-Who did what is in [`docs/CONTRIBUTIONS.md`](docs/CONTRIBUTIONS.md).
+Code: https://github.com/nadolualex/sasps-crosswords. 
