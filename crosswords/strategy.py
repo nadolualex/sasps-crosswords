@@ -1,7 +1,7 @@
 from random import Random
 from typing import Protocol
 
-from crosswords.policies import HintContext, first_cells, random_cells, word_cells
+from crosswords.policies import HintContext, first_cells, last_cells, random_cells, word_cells
 from crosswords.puzzle import Cell
 
 
@@ -25,12 +25,18 @@ class WordStrategy:
         return word_cells(context, rng)
 
 
+class LastLetterStrategy:
+    def select(self, context: HintContext, rng: Random) -> tuple[Cell, ...]:
+        return last_cells(context, rng)
+
+
 class StrategyDispatcher:
     def __init__(self) -> None:
         self.strategies: dict[str, HintStrategy] = {
             "first": FirstLetterStrategy(),
             "random": RandomLetterStrategy(),
             "word": WordStrategy(),
+            "last": LastLetterStrategy(),
         }
 
     def select(self, policy: str, context: HintContext, rng: Random) -> tuple[Cell, ...]:

@@ -313,16 +313,22 @@ def build_pages(summary: dict, metrics: dict) -> list[Page]:
     return pages
 
 
-def export(pages: list[Page]) -> None:
-    OUT.mkdir(parents=True, exist_ok=True)
+def export(pages: list[Page], *, output_dir: Path = OUT, milestone: int = 1,
+           results_source: str = "results/m1/summary.json",
+           code_metrics_source: str = "results/m1/code_metrics.json") -> None:
+    output_dir.mkdir(parents=True, exist_ok=True)
+    stem = f"SASPS_M{milestone}_Crosswords"
     presentation = Presentation()
     presentation.slide_width, presentation.slide_height = Inches(W), Inches(H)
-    presentation.core_properties.title = "SASPS M1 — Crosswords: Strategy pattern vs conditionale"
+    presentation.core_properties.title = f"SASPS M{milestone} — Crosswords: Strategy pattern vs conditionale"
     presentation.core_properties.author = "; ".join(AUTHORS)
     presentation.core_properties.last_modified_by = ""
-    presentation.core_properties.subject = "Milestone 1, prototip de crossword"
-    pdf = canvas.Canvas(str(OUT / "SASPS_M1_Crosswords_slides.pdf"), pagesize=(W * 72, H * 72))
-    pdf.setTitle("SASPS M1 — Crosswords")
+    presentation.core_properties.subject = (
+        "Milestone 1, prototip de crossword" if milestone == 1
+        else f"Milestone {milestone}, comparatie Crosswords"
+    )
+    pdf = canvas.Canvas(str(output_dir / f"{stem}_slides.pdf"), pagesize=(W * 72, H * 72))
+    pdf.setTitle(f"SASPS M{milestone} — Crosswords")
     pdf.setAuthor("; ".join(AUTHORS))
     for index, page in enumerate(pages, 1):
         slide = presentation.slides.add_slide(presentation.slide_layouts[6])
@@ -376,10 +382,10 @@ def export(pages: list[Page]) -> None:
                 else:
                     pdf.rect(x * 72, (H - y - h) * 72, w * 72, h * 72, fill=1, stroke=0)
         slide.notes_slide.notes_text_frame.text = (
-            f"SLIDE {index} — DUREE: {page.seconds} secunde\n\n{page.notes}"
+            f"SLIDE {index} — durată: {page.seconds} secunde\n\n{page.notes}"
         )
         pdf.showPage()
-    presentation.save(OUT / "SASPS_M1_Crosswords.pptx")
+    presentation.save(output_dir / f"{stem}.pptx")
     pdf.save()
     manifest = {
         "authors": list(AUTHORS),
@@ -390,10 +396,10 @@ def export(pages: list[Page]) -> None:
         "qa_seconds": 120,
         "font": FONT,
         "pdf_kind": "slide preview from same layout; not final scientific article",
-        "results_source": "results/m1/summary.json",
-        "code_metrics_source": "results/m1/code_metrics.json",
+        "results_source": results_source,
+        "code_metrics_source": code_metrics_source,
     }
-    (OUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    (output_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def main() -> None:

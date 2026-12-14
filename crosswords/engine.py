@@ -67,9 +67,9 @@ class Game:
         ) for r, row in enumerate(self.puzzle.rows))
 
 
-def create_game(variant: str, seed: int = 0) -> Game:
+def create_game(variant: str, seed: int = 0, puzzle: Puzzle = DEMO_PUZZLE) -> Game:
     if variant == "conditional":
-        return Game(ConditionalDispatcher(), seed)
+        return Game(ConditionalDispatcher(), seed, puzzle)
     if variant == "strategy":
-        return Game(StrategyDispatcher(), seed)
+        return Game(StrategyDispatcher(), seed, puzzle)
     raise ValueError(f"Varianta necunoscuta: {variant}")

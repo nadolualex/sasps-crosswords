@@ -1,0 +1,50 @@
+{
+  "recorded_at_utc": "2026-12-14T10:01:05.439798+00:00",
+  "baseline_commit": "da07d62b9afd234586f7389f2e483dfdca5ee460",
+  "baseline_note": "Last committed source before M2, not the older M1 tag.",
+  "policy": "last unresolved cell; skips correct cells; no RNG draw; empty result if solved",
+  "files": {
+    "crosswords/policies.py": {
+      "added": 5,
+      "removed": 1,
+      "baseline_sha256": "231baa2f414a1a239986f07a54240e9662a76768de1da239c25769da277b00d0",
+      "current_sha256": "d9c2b418f1b66fc13eaa7cf2ed55e8faafcb5b8ca59759e36a4bc9cb0ce528e7"
+    },
+    "crosswords/conditional.py": {
+      "added": 3,
+      "removed": 1,
+      "baseline_sha256": "22de00d449643bfdd417ea4b5e54835eb2136d12a87a521a2dd711d7c3be3eb9",
+      "current_sha256": "74555cfbc171af538bf4e26c954c4ae00cefde85d8f30f2a353665fe36fc366e"
+    },
+    "crosswords/strategy.py": {
+      "added": 7,
+      "removed": 1,
+      "baseline_sha256": "d84f22db46e383df1b871b010ae6b85589d8feb96285a5a614d51ae77aa4b5f0",
+      "current_sha256": "635212476579217cfa667e2c51ebc5523c8d4642f6e792941031ce011c1326da"
+    }
+  },
+  "patch_sha256": "03a3e5cc4de1ddf6954f5fb8d4bfe0a8b9bf4ba092bb2b520bb9891d33aab761",
+  "probe": {
+    "tests": 2,
+    "baseline_errors": 2,
+    "current_errors": 0,
+    "source": "\nimport unittest\nfrom crosswords.engine import create_game\n\nclass ExtensionTests(unittest.TestCase):\n    def check_last(self, variant):\n        game = create_game(variant)\n        game.answer(\"1A\", \"-XL\")\n        before = game.rng.getstate()\n        self.assertEqual(game.hint(\"1A\", \"last\").revealed, (((0, 1), \"A\"),))\n        self.assertEqual(game.rng.getstate(), before)\n\n    def test_conditional(self):\n        self.check_last(\"conditional\")\n\n    def test_strategy(self):\n        self.check_last(\"strategy\")\n\nunittest.main(verbosity=2)\n",
+    "baseline_exit": 1,
+    "current_exit": 0
+  },
+  "dispatch_code_metrics": {
+    "conditional": {
+      "file": "crosswords/conditional.py",
+      "nonblank_noncomment_lines": 14,
+      "class_definitions_including_protocol": 1,
+      "dispatcher_select_if_nodes": 4
+    },
+    "strategy": {
+      "file": "crosswords/strategy.py",
+      "nonblank_noncomment_lines": 31,
+      "class_definitions_including_protocol": 6,
+      "dispatcher_select_if_nodes": 1
+    }
+  },
+  "interpretation": "Descriptive source delta for one small extension. Shared helper counted separately. No developer time, retrospective individual contributions or maintainability score measured. Additional puzzles, CLI and experimental tooling are outside this isolated patch."
+}

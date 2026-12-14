@@ -1,0 +1,35 @@
+test_memory_is_unplayed_constructed_state_and_not_timed (tests.test_benchmark_m2.M2BenchmarkTests.test_memory_is_unplayed_constructed_state_and_not_timed) ... ok
+test_schedules_solve_and_reproduce_every_puzzle (tests.test_benchmark_m2.M2BenchmarkTests.test_schedules_solve_and_reproduce_every_puzzle) ... ok
+test_summary_uses_worker_medians_and_pairs_not_pooled_trials (tests.test_benchmark_m2.M2BenchmarkTests.test_summary_uses_worker_medians_and_pairs_not_pooled_trials) ... ok
+test_timing_meets_threshold_and_counts_actual_operations (tests.test_benchmark_m2.M2BenchmarkTests.test_timing_meets_threshold_and_counts_actual_operations) ... ok
+test_memory_normalization_is_checked (tests.test_benchmark_m2.M2RawDataTests.test_memory_normalization_is_checked) ... ok
+test_missing_and_duplicate_variants_are_rejected (tests.test_benchmark_m2.M2RawDataTests.test_missing_and_duplicate_variants_are_rejected) ... ok
+test_valid_pairs_pass_but_corrupt_raw_samples_fail (tests.test_benchmark_m2.M2RawDataTests.test_valid_pairs_pass_but_corrupt_raw_samples_fail) ... ok
+test_all_policies_all_entries_many_seeds (tests.test_game.EquivalenceTests.test_all_policies_all_entries_many_seeds) ... ok
+test_mixed_commands_with_errors_and_rng (tests.test_game.EquivalenceTests.test_mixed_commands_with_errors_and_rng) ... ok
+test_completed_entry_noop_without_rng_consumption (tests.test_game.GameRulesTests.test_completed_entry_noop_without_rng_consumption) ... ok
+test_correct_answers_solve (tests.test_game.GameRulesTests.test_correct_answers_solve) ... ok
+test_crossing_is_shared (tests.test_game.GameRulesTests.test_crossing_is_shared) ... ok
+test_first_skips_correct_and_repairs_wrong (tests.test_game.GameRulesTests.test_first_skips_correct_and_repairs_wrong) ... ok
+test_initial_grid (tests.test_game.GameRulesTests.test_initial_grid) ... ok
+test_invalid_answer_atomic (tests.test_game.GameRulesTests.test_invalid_answer_atomic) ... ok
+test_invalid_variant (tests.test_game.GameRulesTests.test_invalid_variant) ... ok
+test_locked_cell_conflict_atomic (tests.test_game.GameRulesTests.test_locked_cell_conflict_atomic) ... ok
+test_lowercase_and_erasure (tests.test_game.GameRulesTests.test_lowercase_and_erasure) ... ok
+test_random_reproducible (tests.test_game.GameRulesTests.test_random_reproducible) ... ok
+test_unknown_policy_and_entry_atomic (tests.test_game.GameRulesTests.test_unknown_policy_and_entry_atomic) ... ok
+test_word_reveals_only_unresolved (tests.test_game.GameRulesTests.test_word_reveals_only_unresolved) ... ok
+test_invalid_cells_rejected (tests.test_game.PuzzleValidationTests.test_invalid_cells_rejected) ... ok
+test_invalid_shapes_and_symbols (tests.test_game.PuzzleValidationTests.test_invalid_shapes_and_symbols) ... ok
+test_missing_or_duplicate_entries (tests.test_game.PuzzleValidationTests.test_missing_or_duplicate_entries) ... ok
+test_orphan_cell_rejected (tests.test_game.PuzzleValidationTests.test_orphan_cell_rejected) ... ok
+test_last_crossing_updates_vertical_entry (tests.test_m2.LastHintTests.test_last_crossing_updates_vertical_entry) ... ok
+test_last_on_empty_partial_and_solved_word (tests.test_m2.LastHintTests.test_last_on_empty_partial_and_solved_word) ... ok
+test_last_repairs_last_wrong_letter_and_locks_it_without_rng (tests.test_m2.LastHintTests.test_last_repairs_last_wrong_letter_and_locks_it_without_rng) ... ok
+test_all_policies_solve_all_puzzles_equivalently (tests.test_m2.MultiPuzzleTests.test_all_policies_solve_all_puzzles_equivalently) ... ok
+test_mixed_answers_errors_erasure_and_rng_on_all_puzzles (tests.test_m2.MultiPuzzleTests.test_mixed_answers_errors_erasure_and_rng_on_all_puzzles) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.846s
+
+OK

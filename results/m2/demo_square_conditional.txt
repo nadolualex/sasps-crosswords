@@ -1,0 +1,48 @@
+Crosswords | conditional | seed=42
+1A: Vehicul tras de boi (3)
+2A: Lichid indispensabil vietii, fara diacritice (3)
+3A: Crustaceu cu clesti (3)
+1D: Vehicul tras de boi (3)
+2D: Lichid indispensabil vietii, fara diacritice (3)
+3D: Crustaceu cu clesti (3)
+. . .
+. . .
+. . .
+> hint 1A last
+Indiciu: (((0, 2), 'R'),)
+. . R
+. . .
+. . .
+> hint 1D random
+Indiciu: (((2, 0), 'R'),)
+. . R
+. . .
+R . .
+> answer 1A CAR
+C A R
+. . .
+R . .
+> answer 2A APA
+C A R
+A P A
+R . .
+> answer 3A RAC
+C A R
+A P A
+R A C
+Felicitari! Grila rezolvata. Indicii folosite: 2
+> answer 1D CAR
+C A R
+A P A
+R A C
+Felicitari! Grila rezolvata. Indicii folosite: 2
+> answer 2D APA
+C A R
+A P A
+R A C
+Felicitari! Grila rezolvata. Indicii folosite: 2
+> answer 3D RAC
+C A R
+A P A
+R A C
+Felicitari! Grila rezolvata. Indicii folosite: 2

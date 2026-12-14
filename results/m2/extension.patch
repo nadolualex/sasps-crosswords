@@ -1,0 +1,69 @@
+--- a/crosswords/policies.py
++++ b/crosswords/policies.py
+@@ -6,7 +6,7 @@
+ 
+ from crosswords.puzzle import Cell
+ 
+-POLICY_NAMES = ("first", "random", "word")
++POLICY_NAMES = ("first", "random", "word", "last")
+ 
+ 
+ @dataclass(frozen=True)
+@@ -23,6 +23,10 @@
+     return context.unresolved[:1]
+ 
+ 
++def last_cells(context: HintContext, rng: Random) -> tuple[Cell, ...]:
++    return context.unresolved[-1:]
++
++
+ def random_cells(context: HintContext, rng: Random) -> tuple[Cell, ...]:
+     return (rng.choice(context.unresolved),) if context.unresolved else ()
+ 
+--- a/crosswords/conditional.py
++++ b/crosswords/conditional.py
+@@ -1,6 +1,6 @@
+ from random import Random
+ 
+-from crosswords.policies import HintContext, first_cells, random_cells, word_cells
++from crosswords.policies import HintContext, first_cells, last_cells, random_cells, word_cells
+ from crosswords.puzzle import Cell
+ 
+ 
+@@ -12,4 +12,6 @@
+             return random_cells(context, rng)
+         elif policy == "word":
+             return word_cells(context, rng)
++        elif policy == "last":
++            return last_cells(context, rng)
+         raise ValueError(f"Politica necunoscuta: {policy}")
+--- a/crosswords/strategy.py
++++ b/crosswords/strategy.py
+@@ -1,7 +1,7 @@
+ from random import Random
+ from typing import Protocol
+ 
+-from crosswords.policies import HintContext, first_cells, random_cells, word_cells
++from crosswords.policies import HintContext, first_cells, last_cells, random_cells, word_cells
+ from crosswords.puzzle import Cell
+ 
+ 
+@@ -25,12 +25,18 @@
+         return word_cells(context, rng)
+ 
+ 
++class LastLetterStrategy:
++    def select(self, context: HintContext, rng: Random) -> tuple[Cell, ...]:
++        return last_cells(context, rng)
++
++
+ class StrategyDispatcher:
+     def __init__(self) -> None:
+         self.strategies: dict[str, HintStrategy] = {
+             "first": FirstLetterStrategy(),
+             "random": RandomLetterStrategy(),
+             "word": WordStrategy(),
++            "last": LastLetterStrategy(),
+         }
+ 
+     def select(self, policy: str, context: HintContext, rng: Random) -> tuple[Cell, ...]:

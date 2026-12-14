@@ -1,5 +1,10 @@
 # Metodologie
 
+Acest document descrie pilotul M1. Protocolul M2, inclusiv politica `last`,
+grilele suplimentare, procesele separate și memoria, este în
+[M2_PROTOCOL.md](M2_PROTOCOL.md); rezultatele intermediare sunt în [M2.md](M2.md).
+Datele originale M1 rămân neschimbate.
+
 ## Ce comparăm
 
 Vrem să vedem ce se schimbă când alegerea politicii de indiciu se face prin

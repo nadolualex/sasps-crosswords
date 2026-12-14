@@ -1,0 +1,87 @@
+{
+  "authors": [
+    "Nadolu Alex",
+    "Dalya Tobescu"
+  ],
+  "contributors_count": 2,
+  "slides": [
+    {
+      "number": 1,
+      "title": "Crosswords: Strategy și if/elif, etapa M2",
+      "seconds": 25,
+      "speaker_notes": "Suntem Nadolu Alex și Dalya Tobescu. La M1 am arătat prototipul și o primă măsurătoare. Pentru M2 am adăugat un tip nou de indiciu în ambele variante, încă două grile, și am refăcut măsurătorile în procese separate."
+    },
+    {
+      "number": 2,
+      "title": "Ce am adăugat față de M1",
+      "seconds": 35,
+      "speaker_notes": "Jocul a rămas același. Am adăugat indiciul last, două grile și un benchmark care pornește procese separate. Rezultatele de la M1 le-am păstrat cum erau și nu le comparăm direct cu cele de acum, pentru că scenariile sunt diferite."
+    },
+    {
+      "number": 3,
+      "title": "Indiciul nou: ultima literă nerezolvată",
+      "seconds": 50,
+      "speaker_notes": "Dacă jucătorul a scris liniuță, X, L în loc de CAL, indiciul last îi dă litera A, pentru că L e deja corectă. Litera primită rămâne blocată, iar indiciul nu folosește generatorul aleator. Am scris un test mic pentru last și l-am rulat pe codul de dinainte de M2: acolo ambele variante dau eroare. Pe codul actual trec."
+    },
+    {
+      "number": 4,
+      "title": "Unde intră indiciul nou",
+      "seconds": 45,
+      "speaker_notes": "Game nu s-a schimbat. În varianta cu if/elif am adăugat o ramură, iar în Strategy o clasă LastLetterStrategy, pe care am pus-o în dicționar. Amândouă apelează aceeași funcție, last_cells, deci algoritmul este identic."
+    },
+    {
+      "number": 5,
+      "title": "Trei grile în loc de una",
+      "seconds": 40,
+      "speaker_notes": "Pe lângă grila de la M1 avem un pătrat de 3 pe 3, în care fiecare literă face parte din două cuvinte, și o grilă cu PROGRAM pe verticală. Sunt tot grile mici. Le-am ales ca să avem intersecții și lungimi de cuvânt diferite."
+    },
+    {
+      "number": 6,
+      "title": "Demo: last pe grila square",
+      "seconds": 70,
+      "speaker_notes": "Rulăm comanda pe o singură linie. Primul indiciu pune R la finalul lui CAR, al doilea alege tot un R, pe coloana din stânga. Apoi scenariul completează restul grilei. Cu strategy ieșirea e identică, mai puțin prima linie. Dacă nu merge terminalul, arătăm grila de pe slide."
+    },
+    {
+      "number": 7,
+      "title": "Cum am măsurat",
+      "seconds": 65,
+      "speaker_notes": "Pentru fiecare caz pornim pe rând 7 procese Python noi. Fiecare proces face 2 perechi de încălzire, pe care le aruncăm, și apoi 5 perechi măsurate, cu ordinea variantelor amestecată. În timer intră doar apelurile de indiciu. Calculăm mediana în fiecare proces și apoi mediana între procese, așa că nu tratăm fiecare joc ca pe o observație separată. Scenariul mixed combină indiciile, random le folosește doar pe cele aleatoare, iar repair pornește de la răspunsuri greșite."
+    },
+    {
+      "number": 8,
+      "title": "Timpul unui apel de indiciu",
+      "seconds": 55,
+      "speaker_notes": "Cifrele sunt în microsecunde pe apel. Raportul S/C este calculat pe perechi. În toate cele nouă cazuri Strategy a ieșit cu 4–5% mai lent. Diferența e mică și am văzut-o pe un singur calculator. Timpul include tot apelul de indiciu, nu doar alegerea politicii."
+    },
+    {
+      "number": 9,
+      "title": "Construcția jocului și memoria",
+      "seconds": 55,
+      "speaker_notes": "Strategy creează pentru fiecare joc patru obiecte și un dicționar. De aici vin cei aproximativ 550 de octeți în plus. Construcția durează cu 2–3% mai mult. Memoria e măsurată cu tracemalloc, în procese diferite de cele cronometrate, și arată doar ce alocă Python. Nu am optimizat nicio variantă special pentru test."
+    },
+    {
+      "number": 10,
+      "title": "Cât cod a cerut indiciul last",
+      "seconds": 45,
+      "speaker_notes": "Diff-ul e făcut față de ultimul commit dinainte de M2. Funcția comună are cinci linii noi. În if/elif am adăugat trei linii, iar în Strategy șapte, pentru că a trebuit să scriem o clasă și s-o înregistrăm. Pentru extensia asta, Strategy a cerut mai mult cod. Nu am măsurat cât timp ne-a luat fiecare variantă."
+    },
+    {
+      "number": 11,
+      "title": "Ce am terminat și ce urmează la M3",
+      "seconds": 55,
+      "speaker_notes": "Pentru M2 avem patru indicii, trei grile, testele de echivalență și măsurătorile, cu datele brute și comenzile de reproducere. Până la M3, în săptămâna 14, vrem să vedem cât de mult depind rezultatele de scenariu și să scriem articolul."
+    },
+    {
+      "number": 12,
+      "title": "Ce am aflat până acum",
+      "seconds": 30,
+      "speaker_notes": "Strategy ține fiecare indiciu în clasa lui, dar în proiectul nostru a cerut mai mult cod și a fost puțin mai lent. Cu patru indicii, varianta cu if/elif s-a extins la fel de ușor. Vedem la M3 dacă se schimbă ceva. Mulțumim."
+    }
+  ],
+  "total_seconds": 570,
+  "qa_seconds": 120,
+  "font": "Arial",
+  "pdf_kind": "slide preview from same layout; not final scientific article",
+  "results_source": "results/m2/measurements/summary.json",
+  "code_metrics_source": "results/m2/extension.json"
+}
