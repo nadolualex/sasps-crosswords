@@ -1,0 +1,72 @@
+Crosswords | conditional | seed=42
+1A: Mobila pentru dormit (3)
+2A: Fiinta umana (2)
+3A: Memorie cu acces aleator (3)
+4A: Intindere de apa sarata (4)
+1D: Ansamblu de instructiuni executate de calculator (7)
+. . . # # # #
+. # # # # # #
+. . # # # # #
+. # # # # # #
+. . . # # # #
+. # # # # # #
+. . . . # # #
+> hint 1A last
+Indiciu: (((0, 2), 'T'),)
+. . T # # # #
+. # # # # # #
+. . # # # # #
+. # # # # # #
+. . . # # # #
+. # # # # # #
+. . . . # # #
+> hint 1D random
+Indiciu: (((5, 0), 'A'),)
+. . T # # # #
+. # # # # # #
+. . # # # # #
+. # # # # # #
+. . . # # # #
+A # # # # # #
+. . . . # # #
+> answer 1A PAT
+P A T # # # #
+. # # # # # #
+. . # # # # #
+. # # # # # #
+. . . # # # #
+A # # # # # #
+. . . . # # #
+> answer 2A OM
+P A T # # # #
+. # # # # # #
+O M # # # # #
+. # # # # # #
+. . . # # # #
+A # # # # # #
+. . . . # # #
+> answer 3A RAM
+P A T # # # #
+. # # # # # #
+O M # # # # #
+. # # # # # #
+R A M # # # #
+A # # # # # #
+. . . . # # #
+> answer 4A MARE
+P A T # # # #
+. # # # # # #
+O M # # # # #
+. # # # # # #
+R A M # # # #
+A # # # # # #
+M A R E # # #
+> answer 1D PROGRAM
+P A T # # # #
+R # # # # # #
+O M # # # # #
+G # # # # # #
+R A M # # # #
+A # # # # # #
+M A R E # # #
+Felicitari! Grila rezolvata. Indicii folosite: 2

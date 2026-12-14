@@ -1,0 +1,7 @@
+test_conditional (__main__.ExtensionTests.test_conditional) ... ok
+test_strategy (__main__.ExtensionTests.test_strategy) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK

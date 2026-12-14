@@ -2,23 +2,23 @@
 
 Autori: Nadolu Alex și Dalya Tobescu.
 
-Data acestei versiuni: 15.11.2026. Nu am trecut aici sprinturi din trecut, pentru că
+Data acestei versiuni: 14.12.2026. Nu am trecut aici sprinturi din trecut, pentru că
 nu avem o evidență a lor. Termenele din curs sunt M2 în săptămâna 12 și M3 în
 săptămâna 14.
 
 | Etapă | Ce facem | Cine |
 |---|---|---|
 | M1, făcut | motor comun, două variante, 18 teste, demo, prima măsurătoare, prezentare | de completat |
-| Înainte de prezentare | citim și înțelegem codul, rulăm demo-ul și testele, repetăm sub 10 minute | de completat |
-| Sprint 1 | mai multe grile și un set mai mare de comenzi, aceleași teste pentru ambele variante | de completat |
-| Sprint 2, până în săptămâna 12 | politică nouă în ambele variante, măsurători de construcție și memorie, rulări în procese separate | de completat |
-| Săptămâna 12, M2 | raport intermediar cu date reproductibile, tag M2 | de completat |
+| M2, implementat | politica last, două grile noi, teste și șase demo-uri comparabile | atribuirea individuală nu este înregistrată |
+| M2, măsurat | 9 scenarii de indicii, construcție și memorie, 7 procese separate pe caz; patch față de versiunea pre-M2 | atribuirea individuală nu este înregistrată |
+| M2, pregătit | raport intermediar, protocol, date brute, PPTX și PDF separat; verificări în results/m2/validation.json | atribuirea individuală nu este înregistrată |
+| Săptămâna 12, predare M2 | verificăm cerința oficială de predare, repetăm prezentarea, publicăm commitul și tagul M2 după aprobare | de stabilit |
 | Săptămânile 13–14 | analiza finală, limitele, articolul și prezentarea finală | de completat |
 | Săptămâna 14, M3 | PPTX și PDF cu articolul, cod și date finale, tag M3 | de completat |
 
-Riscuri: nu am stabilit încă calendarul și împărțirea sarcinilor; un singur puzzle
-mic poate ascunde diferențe; timpii depind de calculator. Le reducem stabilind
-sarcinile înainte de M2, hotărând din timp cum analizăm datele și publicând toate
+Riscuri: împărțirea sarcinilor nu este înregistrată; cele trei grile sunt încă
+foarte mici; timpii depind de calculator. Le reducem stabilind
+sarcinile rămase pentru M3, urmând protocolul stabilit înainte de măsurători și păstrând toate
 rulările, nu doar pe cele convenabile.
 
 Nu adăugăm funcționalități care nu țin de comparație doar ca să complicăm

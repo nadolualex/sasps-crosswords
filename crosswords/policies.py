@@ -6,7 +6,7 @@ from typing import Protocol
 
 from crosswords.puzzle import Cell
 
-POLICY_NAMES = ("first", "random", "word")
+POLICY_NAMES = ("first", "random", "word", "last")
 
 
 @dataclass(frozen=True)
@@ -21,6 +21,10 @@ class Dispatcher(Protocol):
 
 def first_cells(context: HintContext, rng: Random) -> tuple[Cell, ...]:
     return context.unresolved[:1]
+
+
+def last_cells(context: HintContext, rng: Random) -> tuple[Cell, ...]:
+    return context.unresolved[-1:]
 
 
 def random_cells(context: HintContext, rng: Random) -> tuple[Cell, ...]:
