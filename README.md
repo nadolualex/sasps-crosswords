@@ -10,6 +10,18 @@ M2 adds a fourth hint policy, two puzzles, an extension case study, and separate
 
 Python 3.10 or newer. The game, the tests, and the benchmark use only the standard library.
 
+## Web interface
+
+Run the browser interface:
+
+```bash
+python3 -m crosswords.web --variant strategy --puzzle patterns --seed 42 --port 8000
+```
+
+Open `http://127.0.0.1:8000`. The grid is rendered as individual boxes, with
+separate controls for answers and hints. Use `Ctrl+C` in the terminal to stop
+the server.
+
 ```bash
 python3 -m crosswords --variant strategy --seed 42
 python3 -m crosswords --variant conditional --seed 42
@@ -53,6 +65,16 @@ python3 -m scripts.benchmark_m2 --workers 7 --repeats 5 --warmups 2 --games 256 
 The benchmark refuses a non-empty output directory. Times change from run to run; the state/RNG checksums should not. It measures hint calls and construction separately. Python-traced memory is measured in different processes, with no tracing during timing.
 
 The M2 run has 9 hint scenarios, 7 fresh processes per case, and raw data in [`results/m2/measurements/`](results/m2/measurements/). Read the [M2 report](docs/M2.md) and [measurement protocol](docs/M2_PROTOCOL.md) for what was measured and what was not. No universal performance or maintainability claim follows from these small examples.
+
+The web interface also has a 7×7 design-pattern crossword:
+
+```bash
+python3 -m crosswords.web --variant strategy --puzzle patterns --seed 42 --port 8000
+```
+
+A separate benchmark run on this computer is stored in
+[`results/m2-this-pc/`](results/m2-this-pc/). It is a new replication and must
+not be combined with the original M2 timings as a before/after experiment.
 
 The [M1 measurements](results/m1/REPORT.md) are preserved unchanged. The older `scripts.benchmark` can still reproduce that workload; its numbers are not a before/after speedup baseline for M2.
 

@@ -19,9 +19,9 @@
     },
     {
       "number": 3,
-      "title": "Indiciul nou: ultima literă nerezolvată",
+      "title": "Noul indiciu: last",
       "seconds": 50,
-      "speaker_notes": "Dacă jucătorul a scris liniuță, X, L în loc de CAL, indiciul last îi dă litera A, pentru că L e deja corectă. Litera primită rămâne blocată, iar indiciul nu folosește generatorul aleator. Am scris un test mic pentru last și l-am rulat pe codul de dinainte de M2: acolo ambele variante dau eroare. Pe codul actual trec."
+      "speaker_notes": "Politica last selectează ultima căsuță nerezolvată dintr-o intrare. Dacă litera este goală sau greșită, o completează cu soluția corectă. Litera devenită vizibilă este blocată, iar indiciul nu consumă numere aleatorii."
     },
     {
       "number": 4,
@@ -31,9 +31,9 @@
     },
     {
       "number": 5,
-      "title": "Trei grile în loc de una",
+      "title": "Interfața web și grila pattern",
       "seconds": 40,
-      "speaker_notes": "Pe lângă grila de la M1 avem un pătrat de 3 pe 3, în care fiecare literă face parte din două cuvinte, și o grilă cu PROGRAM pe verticală. Sunt tot grile mici. Le-am ales ca să avem intersecții și lungimi de cuvânt diferite."
+      "speaker_notes": "Am trecut după demonstrațiile în terminal și o interfață web cu căsuțe vizibile și căsuțe negre. La selectarea unei definiții, cuvântul corespunzător se evidențiază în galben. Grila redusă conține FACADE vertical, STATE vertical și BRIDGE orizontal, cu intersecții reale."
     },
     {
       "number": 6,
@@ -51,13 +51,13 @@
       "number": 8,
       "title": "Timpul unui apel de indiciu",
       "seconds": 55,
-      "speaker_notes": "Cifrele sunt în microsecunde pe apel. Raportul S/C este calculat pe perechi. În toate cele nouă cazuri Strategy a ieșit cu 4–5% mai lent. Diferența e mică și am văzut-o pe un singur calculator. Timpul include tot apelul de indiciu, nu doar alegerea politicii."
+      "speaker_notes": "Cifrele sunt în microsecunde pe apel. Raportul S/C este calculat pe perechi. În toate cele nouă cazuri Strategy a ieșit cu 4–5% mai lent. Diferența e mică în rularea veche de referință. Timpul include tot apelul de indiciu, nu doar alegerea politicii. Rulările nu sunt comparate ca un before/after."
     },
     {
       "number": 9,
       "title": "Construcția jocului și memoria",
       "seconds": 55,
-      "speaker_notes": "Strategy creează pentru fiecare joc patru obiecte și un dicționar. De aici vin cei aproximativ 550 de octeți în plus. Construcția durează cu 2–3% mai mult. Memoria e măsurată cu tracemalloc, în procese diferite de cele cronometrate, și arată doar ce alocă Python. Nu am optimizat nicio variantă special pentru test."
+      "speaker_notes": "Strategy creează pentru fiecare joc patru obiecte și un dicționar. De aici vin cei aproximativ 550 de octeți în plus. Construcția durează cu 2–3% mai mult. Memoria e măsurată cu tracemalloc, în procese diferite de cele cronometrate, și arată doar ce alocă Python. Am repetat măsurarea pe calculatorul actual și păstrăm replicile în results/m2-this-pc."
     },
     {
       "number": 10,
@@ -70,15 +70,9 @@
       "title": "Ce am terminat și ce urmează la M3",
       "seconds": 55,
       "speaker_notes": "Pentru M2 avem patru indicii, trei grile, testele de echivalență și măsurătorile, cu datele brute și comenzile de reproducere. Până la M3, în săptămâna 14, vrem să vedem cât de mult depind rezultatele de scenariu și să scriem articolul."
-    },
-    {
-      "number": 12,
-      "title": "Ce am aflat până acum",
-      "seconds": 30,
-      "speaker_notes": "Strategy ține fiecare indiciu în clasa lui, dar în proiectul nostru a cerut mai mult cod și a fost puțin mai lent. Cu patru indicii, varianta cu if/elif s-a extins la fel de ușor. Vedem la M3 dacă se schimbă ceva. Mulțumim."
     }
   ],
-  "total_seconds": 570,
+  "total_seconds": 540,
   "qa_seconds": 120,
   "font": "Arial",
   "pdf_kind": "slide preview from same layout; not final scientific article",

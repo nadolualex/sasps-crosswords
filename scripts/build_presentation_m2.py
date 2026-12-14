@@ -7,7 +7,7 @@ from scripts.build_presentation import AUTHORS, GOLD, MUTED, ROOT, TEAL, WHITE, 
 OUT = ROOT / "presentation/m2"
 
 
-def build_pages(summary: dict, extension: dict) -> list[Page]:
+def build_pages(summary: dict, extension: dict, second_summary: dict | None = None) -> list[Page]:
     pages = []
     p = Page("Crosswords: Strategy și if/elif, etapa M2", 25,
              "Suntem Nadolu Alex și Dalya Tobescu. La M1 am arătat prototipul și o primă "
@@ -26,20 +26,20 @@ def build_pages(summary: dict, extension: dict) -> list[Page]:
     p.card(.6, 1.8, 5.95, 4.65, "La M1",
            "o singură grilă și trei indicii\nteste și demo în terminal\nprima măsurătoare, într-un proces", size=21)
     p.card(6.78, 1.8, 5.95, 4.65, "La M2",
-           "indiciul last în ambele variante\nîncă două grile\nmăsurători în procese separate\ntimpul de construcție și memoria", GOLD, 21)
+           "indiciul last în ambele variante\ngrile mai mari, incluzând o grilă 7×7\ninterfață web cu căsuțe evidențiate\nmăsurători pe două calculatoare", GOLD, 18)
     pages.append(p)
 
-    p = Page("Indiciul nou: ultima literă nerezolvată", 50,
-             "Dacă jucătorul a scris liniuță, X, L în loc de CAL, indiciul last îi dă litera A, "
-             "pentru că L e deja corectă. Litera primită rămâne blocată, iar indiciul nu "
-             "folosește generatorul aleator. Am scris un test mic pentru last și l-am rulat "
-             "pe codul de dinainte de M2: acolo ambele variante dau eroare. Pe codul actual trec.")
-    p.text(.8, 1.85, 11.6, .9, "CAL:  - X L  →  - A L", 31, TEAL, True)
-    p.text(.8, 3.0, 11.6, 1.4,
-           "Indiciul caută ultima căsuță goală sau greșită din cuvânt.\n"
-           "Aici L e deja corectă, așa că jocul completează A.", 22)
-    p.card(.8, 4.6, 11.6, 2.1, "Același test, pe codul vechi și pe cel nou",
-           "Înainte de M2, ambele variante resping last.\nDupă modificare, testul trece pe amândouă.", size=19)
+    p = Page("Noul indiciu: last", 50,
+             "Politica last selectează ultima căsuță nerezolvată dintr-o intrare. "
+             "Dacă litera este goală sau greșită, o completează cu soluția corectă. "
+             "Litera devenită vizibilă este blocată, iar indiciul nu consumă numere aleatorii.")
+    p.text(.8, 1.85, 11.6, .9, "CAL  •  răspuns parțial:  - X L  →  - A L", 29, TEAL, True)
+    p.text(.8, 3.0, 11.6, 1.5,
+           "1. Săriți peste literele deja corecte.\n"
+           "2. Completați ultima căsuță goală sau greșită.\n"
+           "3. Pe un cuvânt rezolvat, last nu schimbă nimic.", 22)
+    p.card(.8, 5.05, 11.6, 1.65, "Comportament comun",
+           "Implementarea este echivalentă în if/elif și în Strategy.", size=19)
     pages.append(p)
 
     p = Page("Unde intră indiciul nou", 45,
@@ -56,16 +56,16 @@ def build_pages(summary: dict, extension: dict) -> list[Page]:
     p.card(8.95, 2.45, 3.75, 2.8, "policies.py", "aceleași funcții,\ninclusiv last_cells", size=21)
     pages.append(p)
 
-    p = Page("Trei grile în loc de una", 40,
-             "Pe lângă grila de la M1 avem un pătrat de 3 pe 3, în care fiecare literă face "
-             "parte din două cuvinte, și o grilă cu PROGRAM pe verticală. Sunt tot grile mici. "
-             "Le-am ales ca să avem intersecții și lungimi de cuvânt diferite.")
+    p = Page("Interfața web și grila pattern", 40,
+             "Am trecut după demonstrațiile în terminal și o interfață web cu căsuțe "
+             "vizibile și căsuțe negre. La selectarea unei definiții, cuvântul corespunzător "
+             "se evidențiază în galben. Grila redusă conține FACADE vertical, STATE vertical "
+             "și BRIDGE orizontal, cu intersecții reale.")
     p.grid(.85, 2.0, .7, ("CAR", "APA", "RAC"))
-    p.text(.85, 4.5, 3.25, 1.0, "în square, fiecare\nliteră e în două cuvinte", 18, MUTED)
     p.text(4.5, 2, 7.7, 2.6,
            "demo: 5×5, 11 căsuțe, 4 definiții\n\n"
-           "square: 3×3, 9 căsuțe, 6 definiții\n\n"
-           "program: 7×7, 15 căsuțe, 5 definiții", 23)
+           "pattern: 7×7, cu FACADE / STATE / BRIDGE\n\n"
+           "interfață: API HTTP + pagină HTML/JavaScript", 23)
     p.text(4.5, 5.3, 7.7, .8, "Ambele variante primesc aceleași grile și seed-uri.", 20, TEAL, True)
     pages.append(p)
 
@@ -104,40 +104,77 @@ def build_pages(summary: dict, extension: dict) -> list[Page]:
     p = Page("Timpul unui apel de indiciu", 55,
              "Cifrele sunt în microsecunde pe apel. Raportul S/C este calculat pe perechi. "
              "În toate cele nouă cazuri Strategy a ieșit cu 4–5% mai lent. Diferența e mică "
-             "și am văzut-o pe un singur calculator. Timpul include tot apelul de indiciu, "
-             "nu doar alegerea politicii.")
-    for x, w, text in ((.8, 4.6, "Grilă / scenariu"), (5.5, 2.0, "if/elif (µs)"),
-                       (7.9, 2.3, "Strategy (µs)"), (10.6, 1.8, "Raport S/C")):
-        p.text(x, 1.85, w, .4, text, 19, TEAL, True)
-    for index, case in enumerate(summary["cases"]):
-        y = 2.45 + index * .37
-        m = case["timing"]["metrics"]
-        values = (f"{case['puzzle']} / {case['workload']}",
-                  f"{m['conditional']['median']/1000:.3f}",
-                  f"{m['strategy']['median']/1000:.3f}",
-                  f"{case['timing']['median_paired_strategy_over_conditional']:.3f}")
-        for x, w, text in zip((.8, 5.5, 7.9, 10.6), (4.6, 2., 2.3, 1.8), values):
-            p.text(x, y, w, .37, text, 18)
-    p.text(.8, 6.25, 11.7, .5, "Q1–Q3 și toate eșantioanele sunt în results/m2/measurements.", 18, MUTED)
+             "în rularea veche de referință. Timpul include tot apelul de indiciu, "
+             "nu doar alegerea politicii. Rulările nu sunt comparate ca un before/after.")
+    p.text(.7, 1.55, 5.75, .55,
+           "MACBOOK M4 • macOS 26.6.2 • Python 3.13.2\nRULAREA 1",
+           14, GOLD, True)
+    p.text(6.75, 1.55, 5.75, .55,
+           "MACBOOK PRO M1 PRO • macOS 14.7.1 • Python 3.12.1\nRULAREA 2",
+           14, TEAL, True)
+    p.text(.7, 2.15, 5.75, .35, "grilă/scenariu  C (µs/apel)  S (µs/apel)", 15, MUTED)
+    p.text(6.75, 2.15, 5.75, .35, "grilă/scenariu  C (µs/apel)  S (µs/apel)", 15, MUTED)
+    if second_summary:
+        for index, (old_case, new_case) in enumerate(zip(summary["cases"], second_summary["cases"])):
+            y = 2.55 + index * .34
+            old_timing = old_case["timing"]
+            old_m = old_timing["metrics"]
+            new_timing = new_case["timing"]
+            new_m = new_timing["metrics"]
+            p.text(.7, y, 5.75, .32,
+                   f"{old_case['puzzle']}/{old_case['workload']}  "
+                   f"{old_m['conditional']['median']/1000:.3f}  "
+                   f"{old_m['strategy']['median']/1000:.3f}", 15)
+            p.text(6.75, y, 5.75, .32,
+                   f"{new_case['puzzle']}/{new_case['workload']}  "
+                   f"{new_m['conditional']['median']/1000:.3f}  "
+                   f"{new_m['strategy']['median']/1000:.3f}", 15)
+    p.text(.7, 5.75, 11.8, .85,
+           "C = varianta cu if/elif • S = varianta Strategy\n"
+           "Valorile sunt microsecunde pentru un singur apel de hint.",
+           14, MUTED)
     pages.append(p)
 
     p = Page("Construcția jocului și memoria", 55,
              "Strategy creează pentru fiecare joc patru obiecte și un dicționar. De aici vin "
              "cei aproximativ 550 de octeți în plus. Construcția durează cu 2–3% mai mult. "
              "Memoria e măsurată cu tracemalloc, în procese diferite de cele cronometrate, "
-             "și arată doar ce alocă Python. Nu am optimizat nicio variantă special pentru test.")
-    p.text(.8, 1.85, 2.2, .4, "Grilă", 19, TEAL, True)
-    p.text(3.4, 1.85, 4.5, .4, "Construcție: µs/joc (C / S)", 19, TEAL, True)
-    p.text(8.3, 1.85, 4.1, .4, "Memorie: B/joc (C / S)", 19, TEAL, True)
-    for index, case in enumerate(summary["construction"]):
-        t, m = case["timing"]["metrics"], case["memory_retained"]["metrics"]
-        p.text(.8, 2.65 + index * .75, 2.2, .5, case["puzzle"], 23)
-        p.text(3.4, 2.65 + index * .75, 4.2, .5,
-               f"{t['conditional']['median']/1000:.3f} / {t['strategy']['median']/1000:.3f}", 23)
-        p.text(8.3, 2.65 + index * .75, 4.1, .5,
-               f"{m['conditional']['median']:.1f} / {m['strategy']['median']:.1f}", 23)
-    p.text(.8, 5.4, 11.7, .9,
-           "C = condiționale, S = Strategy.\nMemoria reținută de Python pentru un lot de jocuri, împărțită la numărul lor.", 19, MUTED)
+             "și arată doar ce alocă Python. Am repetat măsurarea pe calculatorul actual și "
+             "păstrăm replicile în results/m2-this-pc.")
+    p.text(.7, 1.45, 5.75, .55,
+           "MACBOOK M4 • macOS 26.6.2 • Python 3.13.2\nRULAREA ANTERIOARĂ",
+           14, GOLD, True)
+    p.text(6.75, 1.45, 5.75, .55,
+           "MACBOOK PRO M1 PRO • macOS 14.7.1 • Python 3.12.1\nRULAREA 2",
+           14, TEAL, True)
+    p.text(.7, 2.05, 5.75, .35,
+           "grilă  construcție C/S (µs/joc)  memorie C/S (B/joc)", 14, MUTED)
+    p.text(6.75, 2.05, 5.75, .35,
+           "grilă  construcție C/S (µs/joc)  memorie C/S (B/joc)", 14, MUTED)
+    common_puzzles = ("demo", "square", "program")
+    for index, puzzle_name in enumerate(common_puzzles):
+        y = 2.48 + index * .72
+        old_case = next(case for case in summary["construction"] if case["puzzle"] == puzzle_name)
+        old_t = old_case["timing"]["metrics"]
+        old_m = old_case["memory_retained"]["metrics"]
+        p.text(.7, y, 5.75, .55,
+               f"{puzzle_name}\n"
+               f"{old_t['conditional']['median']/1000:.3f} / {old_t['strategy']['median']/1000:.3f}  •  "
+               f"{old_m['conditional']['median']:.1f} / {old_m['strategy']['median']:.1f}", 14)
+    if second_summary:
+        for index, puzzle_name in enumerate((*common_puzzles, "patterns")):
+            y = 2.48 + index * .72
+            new_case = next(case for case in second_summary["construction"] if case["puzzle"] == puzzle_name)
+            new_t = new_case["timing"]["metrics"]
+            new_m = new_case["memory_retained"]["metrics"]
+            p.text(6.75, y, 5.75, .55,
+                   f"{puzzle_name}\n"
+                   f"{new_t['conditional']['median']/1000:.3f} / {new_t['strategy']['median']/1000:.3f}  •  "
+                   f"{new_m['conditional']['median']:.1f} / {new_m['strategy']['median']:.1f}", 14)
+    p.text(.7, 5.55, 11.8, .8,
+           "µs/joc = microsecunde necesare pentru construirea unei instanțe;\n"
+           "B/joc = bytes Python reținuți, măsurați cu tracemalloc, împărțiți la 256 jocuri; C = if/elif, S = Strategy.",
+           16, MUTED)
     pages.append(p)
 
     p = Page("Cât cod a cerut indiciul last", 45,
@@ -163,37 +200,25 @@ def build_pages(summary: dict, extension: dict) -> list[Page]:
              "cu datele brute și comenzile de reproducere. Până la M3, în săptămâna 14, vrem să "
              "vedem cât de mult depind rezultatele de scenariu și să scriem articolul.")
     p.card(.65, 1.85, 5.9, 4.65, "M2, terminat",
-           "patru indicii și trei grile\nteste de echivalență, cu erori și RNG\ndiff și test înainte/după\ntimp, construcție și memorie\ndate brute și comenzi", size=20)
+           "patru indicii și grile noi\ninterfață web cu highlight\nteste de echivalență, cu erori și RNG\ndiff și test înainte/după\ntimp, construcție și memorie\ndate brute și comenzi", size=20)
     p.card(6.8, 1.85, 5.9, 4.65, "M3, săptămâna 14",
-           "analiza finală și limitele ei\ncât depind rezultatele de scenariu\narticolul științific în PDF\nprezentarea finală", GOLD, 20)
-    pages.append(p)
-
-    p = Page("Ce am aflat până acum", 30,
-             "Strategy ține fiecare indiciu în clasa lui, dar în proiectul nostru a cerut mai "
-             "mult cod și a fost puțin mai lent. Cu patru indicii, varianta cu if/elif s-a "
-             "extins la fel de ușor. Vedem la M3 dacă se schimbă ceva. Mulțumim.")
-    p.text(.85, 1.95, 11.6, 1.3,
-           "Strategy ține fiecare indiciu în clasa lui, dar la noi\na cerut mai mult cod și a fost puțin mai lent.", 26, TEAL, True)
-    p.text(.85, 3.8, 11.6, 1.0,
-           "Cu patru indicii, if/elif s-a extins la fel de ușor.\nAm măsurat pe un singur calculator și pe trei grile mici.", 22)
-    p.text(.85, 5.5, 11.6, .9,
-           "Date și protocol: results/m2/ și docs/M2_PROTOCOL.md\nSurse: Refactoring.Guru, pyperf, documentația tracemalloc.", 18, MUTED)
+           "mai multe grile și scenarii\nmai multe repetări pe două mașini\nanaliza construcției, memoriei și mentenanței\nîmbunătățirea interfeței și a UX-ului\nscalabilitatea cu mai multe politici\nprezentarea finală", GOLD, 18)
     pages.append(p)
 
     for index, page in enumerate(pages, 1):
         page.text(.55, .25, 12, .35, "SASPS  /  MILESTONE 2", 12, TEAL, True)
         page.text(.55, .78, 12.2, .7, page.title, 28, WHITE, True)
-        page.text(.55, 7.13, 10.9, .25, "Crosswords  •  Rezultate intermediare  •  14.12.2026", 10, MUTED)
-        page.text(12, 7.13, .75, .25, f"{index:02d} / {len(pages)}", 10, MUTED)
     return pages
 
 
 def main() -> None:
     summary = json.loads((ROOT / "results/m2/measurements/summary.json").read_text())
     extension = json.loads((ROOT / "results/m2/extension.json").read_text())
-    pages = build_pages(summary, extension)
-    if len(pages) != 12 or sum(page.seconds for page in pages) != 570:
-        raise ValueError("Expected 12 slides and 570 seconds.")
+    second_path = ROOT / "results/m2-this-pc/summary.json"
+    second_summary = json.loads(second_path.read_text()) if second_path.exists() else None
+    pages = build_pages(summary, extension, second_summary)
+    if len(pages) != 11 or sum(page.seconds for page in pages) != 540:
+        raise ValueError("Expected 11 slides and 540 seconds.")
     export(pages, output_dir=OUT, milestone=2,
            results_source="results/m2/measurements/summary.json",
            code_metrics_source="results/m2/extension.json")
